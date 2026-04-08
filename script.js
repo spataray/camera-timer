@@ -6,18 +6,23 @@ const offsetDisplay = document.getElementById('offset-display');
 const cameraResult = document.getElementById('camera-result');
 const dateResult = document.getElementById('date-result');
 
-// Pre-fill with user's provided data
-const initialCameraTime = "2026-04-08T07:22:00";
-cameraNowInput.value = initialCameraTime;
-
-// Load saved values from localStorage if available
+// Pre-fill with user's provided data (Offset: -4.85 hours / -291 mins)
+// To achieve this offset: if real is 12:13:39, camera is 07:22:39
 window.onload = () => {
     const savedCamera = localStorage.getItem('cameraOffset_cameraNow');
     const savedReal = localStorage.getItem('cameraOffset_realNow');
     
-    if (savedCamera) cameraNowInput.value = savedCamera;
-    if (savedReal) realNowInput.value = savedReal;
-    else syncNow(); // Default to current time if no saved real time
+    if (savedCamera && savedReal) {
+        cameraNowInput.value = savedCamera;
+        realNowInput.value = savedReal;
+    } else {
+        // Set defaults to achieve the -291 minute offset
+        const real = new Date();
+        const camera = new Date(real.getTime() - (291 * 60000));
+        
+        realNowInput.value = real.toLocaleString('sv').replace(' ', 'T');
+        cameraNowInput.value = camera.toLocaleString('sv').replace(' ', 'T');
+    }
 
     calculate();
 };
