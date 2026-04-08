@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Camera Time Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Background Charms (Like Shop project) -->
+    <div id="magic-bg">
+        <span class="charm c1">🕒</span>
+        <span class="charm c2">📸</span>
+        <span class="charm c3">🎥</span>
+        <span class="charm c4">✨</span>
+        <span class="charm c5">⏲️</span>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Camera Timer</h1>
+            <p class="subtitle">Offset Calculator for Bar Cameras</p>
+        </header>
+
+        <main>
+            <!-- Calibration Section -->
+            <section class="card calibration-card">
+                <h2>1. Calibrate</h2>
+                <div class="input-group">
+                    <label>Real System Time (Now)</label>
+                    <div class="row">
+                        <input type="datetime-local" id="real-now" step="1">
+                        <button onclick="syncNow()" class="btn-small">Sync</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Camera Clock Time (Now)</label>
+                    <input type="datetime-local" id="camera-now" step="1">
+                </div>
+                <div id="offset-display" class="offset-info">Offset: --</div>
+            </section>
+
+            <!-- Calculation Section -->
+            <section class="card target-card">
+                <h2>2. Calculate</h2>
+                <div class="input-group">
+                    <label>Time you want to find (Real Time)</label>
+                    <input type="datetime-local" id="target-real" step="1" oninput="calculate()">
+                </div>
+            </section>
+
+            <!-- Result Section -->
+            <section class="card result-card gold-card">
+                <div class="result-label">Go to this time on Camera:</div>
+                <div id="camera-result" class="result-value">--:--:--</div>
+                <div id="date-result" class="result-date">----/--/--</div>
+            </section>
+
+            <button class="clear-btn" onclick="clearAll()">Clear Fields</button>
+        </main>
+
+        <footer>
+            <div id="version-tag">v1.0.0 (2026-04-08 12:25 HST)</div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
